@@ -130,9 +130,10 @@ namespace Enemy
 # 7. 코드 포매팅
 - 중괄호는 다음 줄에서 시작합니다.
 - scope 내에서 사용할 변수들은 모두 상단에 있어야 하고, 빈 줄로 구분합니다.
+- 수식은 각 연산자(괄호 제외) 마다 공백으로 구분해 줍니다.
 ```C#
 bool isDead;
-int score = 0;
+int score = playerScore * 10;
 
 while (true)
 {
