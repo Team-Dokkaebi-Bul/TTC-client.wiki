@@ -116,7 +116,7 @@ public interface IDamageable<T>
 public event Action OpeningDoor; // 문을 열기 전
 public event Action DoorOpened;  // 문을 열고난 뒤
 
-public void Player_OpeㅜingDoor();
+public void Player_OpeningDoor();
 public void Player_DoorOpended();
 ```
 # 6. 네임스페이스
