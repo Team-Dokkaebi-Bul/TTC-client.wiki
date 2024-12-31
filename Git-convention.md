@@ -17,10 +17,14 @@
 	- 너무 길게 하지 않기(50자 내외)
 	- 상대방이 잘 이해할 수 있는 메시지로 작성
 
-## 작업 과정 및 연구 과정 루틴
-- 프로젝트의 TO DO list 혹은 Research plan에 해야할 일에 대한 노드를 생성
-- 노드 안에서 이슈를 생성
-	- 브랜치는 자동으로 생성
-	- dev에서 가져올 것
-- 작업 진행 후 PR
-- 리뷰 및 세미나 진행 후 merge
+## repo 관리
+### 1. Fork를 해서 각자 관리할 것
+- `[type]/[subject]`
+- type
+	- feature
+	- bugfix
+	- hotfix
+- subject
+	- 영문 20자 내외
+### 2. Upstream repo 브랜치 전략
+- Upstream에서는 GitHub-flow 전략을 채택
