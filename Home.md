@@ -1,1 +1,1 @@
-Welcome to the TTC-client wiki!
+팀 도깨비불 클라이언트 팀의 wiki 입니다.
