@@ -205,3 +205,29 @@ public Vector3 mapSpawnPoint;
 - float height: 세로길이
 - bool isFlip : 타일 플립 여부, 기본값 false
 ***
+## GameManager
+### 클래스
+- 게임 상태를 관리하고 초기화 시점을 관리합니다. 
+- 하위의 매니저 클래스를 생성합니다.
+
+### 멤버변수
+```C#
+    public static Action OnGameLateInitAction;
+    public static Action OnGameResetAction;
+    public static Action<GameState> ChangeGameState;
+```
+- 순서대로 씬 로드 이후 초기화액션, 게임리셋액션, 상태변화액션입니다
+### 메서드
+***
+## GlobalUIManager
+### 클래스
+- always on top이 되는 ui를 관리하는 클래스입니다.
+
+### 멤버변수
+
+### 메서드
+```C#
+    public GU_ProcessBar ProcessBar => _ProcessBar;
+    public GU_GameOver GameOver => _GameOver;
+```
+- 글로벌 ui 요소인 클래스의 게터입니다.
