@@ -1,5 +1,3 @@
-담당자 : 김민경
-기간 : 2025.02.10 ~ 2025.02.28 (고정)
 - 담당자 : 
 - 기간 : 2025.02.10 ~ 2025.02.28 (고정)
 
@@ -41,4 +39,69 @@ public Vector3 mapSpawnPoint;
     }
 ```
 - 노드 생성시 초기화됩니다.
+***
+## 클래스
+- Portal : 맵내의 이동 포탈 클래스입니다
+
+### 멤버변수
+
+### 메서드
+```C#
+    public PortalState State => _state;
+```
+- 포탈 상태값 반환
+```C#
+    public void SetState(PortalState state, Node node)
+    {
+        _state = state;
+        _node = node;
+
+        switch (state)
+        {
+            case PortalState.Up:
+                _portal.color = Color.red;
+                break;
+            case PortalState.Down:
+                _portal.color = Color.blue;
+                break;
+            case PortalState.All:
+                _portal.color = Color.white;
+                break;
+            default:
+                break;
+        }
+    }
+```
+- 포탈 상태 설정
+```C#
+    /// <summary>
+    /// 방향키 위 : PortalState.Up, 방향키 아래 : PortalState.Down 으로 전달
+    /// </summary>
+    /// <param name="state">이동 State</param>
+    /// <returns>목적지 position, null일경우 이동하지 말기</returns>
+    public Vector3? Teleport(PortalState state)
+    {
+        Vector3? destination = null;
+        switch (state)
+        {
+            case PortalState.Up:
+                // move
+                if (_node.left != null)
+                    destination = _node.left.mapSpawnPoint;
+                break;
+            case PortalState.Down:
+                // move
+                if (_node.right != null)
+                    destination = _node.right.mapSpawnPoint;
+                break;
+            case PortalState.All:
+                break;
+            default:
+                break;
+        }
+
+        return destination;
+    }
+```
+- 이동 position 반환
 ***
