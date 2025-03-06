@@ -105,3 +105,103 @@ public Vector3 mapSpawnPoint;
 ```
 - 이동 position 반환
 ***
+## 클래스
+- TileMapController : 타일맵을 생성하고 데이터를 저장합니다
+
+### 멤버변수
+
+### 메서드
+```C#
+    public void SetTilemap(Tilemap map)
+    {
+        _map = map;
+    }
+```
+- 타일맵 생성
+```C#
+    public void AdjustGridSizeToFitScreen(Vector2 position, Vector2 gridSize, Vector2 gridCellRatio)
+    {
+        _map.layoutGrid.transform.position = position;
+        _map.layoutGrid.cellSize = new Vector3(gridSize.x / gridCellRatio.x, gridSize.y / gridCellRatio.y, 1);
+    }
+```
+- 그리드 사이즈 조정
+```C#
+    public void SetTile(MapTile type, Vector3 position)
+    {
+        if(_tiles == null || _tiles.Count == 0)
+        {
+            CustomLogger.Log("preset tile is empty");
+            return;
+        }
+
+        Vector3Int pos = _map.WorldToCell(position);
+        _map.SetTile(pos, _tiles[type]);
+    }
+```
+- 타일설정
+- Maptile type : 타일의 타입
+- Vector3 position : 타일생성 위치
+```C#
+    public void SetTileXArea(MapTile type, Vector3 startPos, float width, bool isFlip = false)
+    {
+        Vector3Int startCell = _map.WorldToCell(startPos);
+
+        // 지정된 크기만큼 타일을 SetTile()로 채우기
+        for (int x = 0; x < width; x++)
+        {
+            Vector3Int tilePos = new Vector3Int(startCell.x + x, startCell.y, 0);
+            _map.SetTile(tilePos, _tiles[type]);
+        }
+    }
+```
+- 가로로 여러개의 타일을 생성합니다
+- Maptile type : 타일의 타입
+- Vector3 startPos: 타일생성 위치
+- float width: 가로길이
+- bool isFlip : 타일 플립 여부, 기본값 false
+```C#
+    public void SetTileYArea(MapTile type, Vector3 startPos, float height, bool isFlip = false)
+    {
+        Vector3Int startCell = _map.WorldToCell(startPos);
+
+        // 지정된 크기만큼 타일을 SetTile()로 채우기
+        for (int y = 0; y < height; y++)
+        {
+            Vector3Int tilePos = new Vector3Int(startCell.x, startCell.y + y, 0);
+            _map.SetTile(tilePos, _tiles[type]);
+        }
+    }
+```
+- 세로로 여러개의 타일을 생성합니다
+- Maptile type : 타일의 타입
+- Vector3 startPos: 타일생성 위치
+- float height: 세로길이
+- bool isFlip : 타일 플립 여부, 기본값 false
+```C#
+    public void SetTileArea(MapTile type, Vector3 startPos, float width, float height, bool enableCollider = true)
+    {
+        Vector3Int startCell = _map.WorldToCell(startPos);
+
+        // 지정된 크기만큼 타일을 SetTile()로 채우기
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector3Int tilePos = new Vector3Int(startCell.x + x, startCell.y + y, 0);
+                _map.SetTile(tilePos, _tiles[type]);
+                if(!enableCollider)
+                {
+                    _map.SetColliderType(tilePos, Tile.ColliderType.None);
+                }
+            }
+        }
+    }
+```
+- 범위로 여러개의 타일을 생성합니다
+- Maptile type : 타일의 타입
+- Vector3 startPos: 타일생성 위치
+- float width: 가로길이
+- float height: 세로길이
+- bool isFlip : 타일 플립 여부, 기본값 false
+***
