@@ -235,3 +235,47 @@ public Vector3 mapSpawnPoint;
     public GU_GameOver GameOver => _GameOver;
 ```
 - 글로벌 ui 요소인 클래스의 게터입니다.
+## SceneController
+### 클래스
+- 씬이동을 관리하는 클래스입니다.
+
+### 멤버변수
+
+### 메서드
+```C#
+    public void StartScene(SceneName scene)
+    {
+        if(_loadedScene != null)
+        {
+            StopScene();
+        }
+
+        // Set State
+        switch (scene)
+        {
+            case SceneName.Home:
+                GameManager.ChangeGameState(GameState.Idle);
+                break;
+            case SceneName.Game:
+                GameManager.ChangeGameState(GameState.Play);
+                break;
+            default:
+                break;
+        }
+
+        _loadedSceneName = GameConstants.SCENE_NAMES[(int)scene];
+        _loadedScene = StartCoroutine(LoadSceneAsync(_loadedSceneName));
+    }
+```
+- 씬타입을 받아 실행시킵니다.
+```C#
+    public void StopScene()
+    {
+        if (_loadedScene != null)
+        {
+            CustomLogger.LogWarning($"완료되지 않은 씬({_loadedSceneName}) 로딩을 중지하였습니다.");
+            StopCoroutine(_loadedScene);
+        }
+    }
+```
+- 진행중이던 씬 로딩을 멈춥니다.
