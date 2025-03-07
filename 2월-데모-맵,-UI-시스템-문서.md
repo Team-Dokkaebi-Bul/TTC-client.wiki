@@ -1,7 +1,8 @@
 - 담당자 : 
 - 기간 : 2025.02.10 ~ 2025.02.28 (고정)
 
-## 클래스
+## BinaryTreeMapGenerator
+### 클래스
 - BinaryTreeMapGenerator : 이진 트리를 기반으로 그리드로 나눈 맵에 랜덤하게 타일맵을 생성
 
 ### 멤버변수
@@ -14,7 +15,8 @@ public SerializedDictionary<int, int> floorWidthPair = new SerializedDictionary<
 ### 메서드
 - public 메서드 없음
 ***
-## 클래스
+## Node
+### 클래스
 - Node : 이진 트리를 노드입니다
 
 ### 멤버변수
@@ -40,7 +42,8 @@ public Vector3 mapSpawnPoint;
 ```
 - 노드 생성시 초기화됩니다.
 ***
-## 클래스
+## Portal
+### 클래스
 - Portal : 맵내의 이동 포탈 클래스입니다
 
 ### 멤버변수
@@ -105,7 +108,8 @@ public Vector3 mapSpawnPoint;
 ```
 - 이동 position 반환
 ***
-## 클래스
+## TileMapController
+### 클래스
 - TileMapController : 타일맵을 생성하고 데이터를 저장합니다
 
 ### 멤버변수
