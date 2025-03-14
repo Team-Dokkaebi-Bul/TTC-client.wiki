@@ -44,3 +44,10 @@
 - issue 하나는 필요하다면 sub-issue를 생성할 수 있습니다.
 - sub-issue가 필요한 경우, sub-issue를 당담하게 된 사람들을 모두 Assignees에 설정해야 합니다.
 - sub-issue가 있는 issue는 sub-issue가 모두 close될 때까지 close 될 수 없습니다.
+
+## Github project에서 작업 방식
+- issue의 label은 반드시 `클라이언트` label이 있어야 합니다.
+- milestone 역시 해당 작업의 마일스톤을 지정해야 합니다.
+    - 3월 현재 : `개발팀 1차 목표`
+- 한달 동안의 목표(main issue)는 다른 sub-issue와의 구분을 위해 `Ready` 상태에 두어야 합니다.
+- sub-issue들은 주차별 목표이며, 아직 진행되지 않은 sub-issue들은 `Backlog` 상태에 두어야 합니다.
